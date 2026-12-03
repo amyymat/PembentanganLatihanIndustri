@@ -1,1 +1,672 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Akhir Latihan Industri | Muhammad Mahzuz — JHEAINS Tuaran</title>
+  <meta name="description" content="Pembentangan Interaktif Laporan Akhir Latihan Industri di Jabatan Hal Ehwal Agama Islam Negeri Sabah (JHEAINS) Daerah Tuaran — Universiti Malaysia Sabah (UMS)." />
 
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet (Relative Path for GitHub Pages) -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="theme-dark">
+
+  <!-- Ambient Viewport Edge Glow -->
+  <div class="ambient-frame" aria-hidden="true"></div>
+
+  <!-- Top Gold Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Persistent Fixed Top Header -->
+  <header id="site-header" class="site-header" role="banner">
+    <div class="brand-logos">
+      <a href="#hero" id="jheains-logo-anchor" class="logo-badge logo-jheains" aria-label="Logo JHEAINS Sabah">
+        <img src="./assets/logos/logo-jheains.png" alt="Logo JHEAINS Sabah" />
+      </a>
+      <span class="logo-divider" aria-hidden="true"></span>
+      <div class="logo-badge logo-ums">
+        <img src="./assets/logos/logo-ums.png" alt="Logo Universiti Malaysia Sabah (UMS)" />
+      </div>
+      <div class="logo-badge logo-sabah">
+        <img src="./assets/logos/jata-sabah.png" alt="Jata Kerajaan Negeri Sabah" />
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span class="header-tag">LI 2026 &bull; JHEAINS TUARAN</span>
+      <button id="quick-nav-toggle" class="nav-toggle-btn" type="button" aria-label="Buka Menu Navigasi Pantas" aria-expanded="false" aria-controls="quick-nav-drawer">
+        <span class="nav-toggle-label">INDEKS</span>
+        <span class="nav-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Quick-Jump Presenter Navigation Drawer -->
+  <nav id="quick-nav-drawer" class="quick-nav-drawer" aria-label="Navigasi Pantas Pembentangan" aria-hidden="true">
+    <div class="quick-nav-inner">
+      <div class="quick-nav-head">
+        <span class="eyebrow">NAVIGASI PEMBENTANGAN</span>
+        <button id="quick-nav-close" class="icon-close-btn" type="button" aria-label="Tutup Menu">&times;</button>
+      </div>
+      <ol class="quick-nav-list">
+        <li><a href="#hero" data-section="01"><span class="qn-num">01</span> Muka Utama</a></li>
+        <li><a href="#lokasi" data-section="02"><span class="qn-num">02</span> Lokasi Penempatan &amp; Peta Sabah</a></li>
+        <li><a href="#latar-belakang" data-section="03"><span class="qn-num">03</span> Latar Belakang JHEAINS Tuaran</a></li>
+        <li><a href="#organisasi" data-section="04"><span class="qn-num">04</span> Struktur Organisasi</a></li>
+        <li><a href="#visi-misi" data-section="05"><span class="qn-num">05</span> Visi, Misi, Objektif &amp; Matlamat</a></li>
+        <li><a href="#aktiviti" data-section="06"><span class="qn-num">06</span> Aktiviti &amp; Tugasan (6 Bidang)</a></li>
+        <li><a href="#cabaran" data-section="07"><span class="qn-num">07</span> Cabaran &amp; Solusi</a></li>
+        <li><a href="#penutup" data-section="08"><span class="qn-num">08</span> Kesimpulan &amp; Penghargaan</a></li>
+      </ol>
+      <p class="quick-nav-hint">Pintasan Papan Kekunci: <kbd>PgDn</kbd> / <kbd>PgUp</kbd> tukar seksyen &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> kawal slaid aktiviti.</p>
+    </div>
+  </nav>
+
+  <!-- Dedicated Floating Morph Logo Layer (Driven by GSAP in Sections 2 & 3) -->
+  <div id="morph-logo-layer" class="morph-logo-layer" aria-hidden="true">
+    <div id="morph-logo-element" class="morph-logo-element">
+      <img src="./assets/logos/logo-jheains.png" alt="" />
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+
+    <!-- =========================================================
+         SEKSYEN 01: MUKA UTAMA (LANDING PAGE)
+    ========================================================== -->
+    <section id="hero" class="section section-hero" data-index="01" data-label="Muka Utama" data-theme="dark">
+      <div class="container hero-container">
+        <div class="hero-intro">
+          <p class="eyebrow hero-stagger">LAPORAN AKHIR LATIHAN INDUSTRI &bull; 21 SEPT – 11 DIS 2026</p>
+          <h1 class="hero-title hero-stagger">
+            Jabatan Hal Ehwal Agama Islam<br />
+            <span class="text-gradient-gold">Negeri Sabah</span> <span class="serif-italic">Daerah Tuaran</span>
+          </h1>
+        </div>
+
+        <div class="hero-split-grid">
+          <!-- Kiri: Gambar Pelajar -->
+          <figure class="hero-media-card hero-student-card hero-stagger">
+            <div class="media-frame portrait-frame">
+              <img src="./assets/hero/pelajar.webp" alt="Muhammad Mahzuz Bin Manja @ Ridzwan" loading="eager" />
+              <div class="media-overlay-gradient"></div>
+              <figcaption class="media-badge">
+                <span class="badge-dot"></span>
+                Pelajar Latihan Industri &bull; UMS
+              </figcaption>
+            </div>
+          </figure>
+
+          <!-- Kanan: Gambar Penuh Pejabat JHEAINS dari Luar -->
+          <figure class="hero-media-card hero-office-card hero-stagger">
+            <div class="media-frame landscape-frame">
+              <img src="./assets/hero/pejabat-jheains.webp" alt="Bangunan Pejabat JHEAINS Daerah Tuaran" loading="eager" />
+              <div class="media-overlay-gradient"></div>
+              <figcaption class="media-badge">
+                Pejabat JHEAINS Daerah Tuaran, Sabah
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <!-- Kad Maklumat Pelajar & Penyelia -->
+        <div class="hero-meta-grid">
+          <article class="glass-card meta-card hero-stagger">
+            <span class="meta-label">Nama Pelajar</span>
+            <p class="meta-value">Muhammad Mahzuz Bin Manja @ Ridzwan</p>
+          </article>
+
+          <article class="glass-card meta-card hero-stagger">
+            <span class="meta-label">No. Matriks</span>
+            <p class="meta-value meta-mono">BQ23110032</p>
+          </article>
+
+          <article class="glass-card meta-card hero-stagger">
+            <span class="meta-label">Penyelia Industri</span>
+            <p class="meta-value">Mohd Hailmi Bin Misbah @ Masbah</p>
+          </article>
+
+          <article class="glass-card meta-card hero-stagger">
+            <span class="meta-label">Penyelia Akademik</span>
+            <p class="meta-value">Hafiz Bin Hamzah</p>
+          </article>
+        </div>
+
+        <div class="scroll-cue hero-stagger" aria-hidden="true">
+          <span>Skrol untuk memulakan pembentangan</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKSYEN 02: LOKASI PENEMPATAN & PETA SABAH
+    ========================================================== -->
+    <section id="lokasi" class="section section-lokasi" data-index="02" data-label="Lokasi &amp; Peta Sabah" data-theme="dark">
+      <div class="lokasi-stage">
+        <div class="container lokasi-header">
+          <span class="eyebrow">02 &mdash; LOKASI PENEMPATAN LATIHAN INDUSTRI</span>
+          <h2 class="section-title">Daerah <span class="text-gradient-gold">Tuaran, Sabah</span></h2>
+        </div>
+
+        <!-- Fasa A: Slot Tengah Logo JHEAINS + Gelang Emas Berpusat -->
+        <div id="lokasi-logo-slot" class="lokasi-logo-slot" aria-hidden="true">
+          <div class="concentric-ring ring-1"></div>
+          <div class="concentric-ring ring-2"></div>
+          <div class="concentric-ring ring-3"></div>
+          <div class="lokasi-logo-caption">
+            <span>JABATAN HAL EHWAL AGAMA ISLAM NEGERI SABAH</span>
+          </div>
+        </div>
+
+        <!-- Fasa B: Peta SVG Sabah Interaktif + Kad Maklumat -->
+        <div id="sabah-map-wrap" class="sabah-map-wrap">
+          <div class="map-canvas">
+            <svg id="sabah-svg" viewBox="0 0 640 460" role="img" aria-label="Peta Negeri Sabah menunjukkan lokasi Daerah Tuaran">
+              <defs>
+                <linearGradient id="sabahFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0F766E" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#064E3B" stop-opacity="0.16" />
+                </linearGradient>
+                <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Garisan Grid Latar Peta -->
+              <g class="map-grid-lines" opacity="0.18">
+                <line x1="0" y1="115" x2="640" y2="115" stroke="#10B981" stroke-dasharray="4 6" />
+                <line x1="0" y1="230" x2="640" y2="230" stroke="#10B981" stroke-dasharray="4 6" />
+                <line x1="0" y1="345" x2="640" y2="345" stroke="#10B981" stroke-dasharray="4 6" />
+                <line x1="160" y1="0" x2="160" y2="460" stroke="#10B981" stroke-dasharray="4 6" />
+                <line x1="320" y1="0" x2="320" y2="460" stroke="#10B981" stroke-dasharray="4 6" />
+                <line x1="480" y1="0" x2="480" y2="460" stroke="#10B981" stroke-dasharray="4 6" />
+              </g>
+
+              <!-- Siluet Vektor Negeri Sabah -->
+              <path id="sabah-outline"
+                d="M 118 368
+                   L 106 346 L 122 325 L 116 306 L 138 286 L 154 268
+                   L 168 250 L 184 226 L 194 205 L 210 182 L 222 152
+                   L 232 114 L 246 72 L 258 76 L 255 112 L 266 132
+                   L 278 118 L 292 86 L 310 88 L 318 118 L 344 134
+                   L 360 162 L 382 184 L 414 196 L 444 214 L 436 228
+                   L 468 232 L 512 246 L 552 254 L 548 272 L 502 282
+                   L 464 294 L 456 312 L 488 326 L 504 344 L 486 358
+                   L 454 348 L 434 366 L 414 378 L 382 372 L 364 398
+                   L 314 396 L 266 392 L 224 402 L 182 396 L 146 384 Z"
+                fill="url(#sabahFill)"
+                stroke="#10B981"
+                stroke-width="2.2"
+                stroke-linejoin="round" />
+
+              <!-- Penanda Rujukan Ringkas (Kota Kinabalu, Sandakan, Tawau) -->
+              <g class="map-cities">
+                <circle cx="176" cy="242" r="3" fill="#94A3B8" />
+                <text x="112" y="252" class="map-city-label">Kota Kinabalu</text>
+
+                <circle cx="436" cy="218" r="3" fill="#94A3B8" />
+                <text x="446" y="216" class="map-city-label">Sandakan</text>
+
+                <circle cx="416" cy="374" r="3" fill="#94A3B8" />
+                <text x="426" y="382" class="map-city-label">Tawau</text>
+
+                <circle cx="248" cy="78" r="3" fill="#94A3B8" />
+                <text x="260" y="76" class="map-city-label">Kudat</text>
+              </g>
+
+              <!-- Garisan Sambungan dari Tuaran ke Kad Info -->
+              <path id="tuaran-connector" d="M 192 210 L 236 174 L 310 174" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 4" />
+
+              <!-- Pin Radar Utama: Tuaran, Sabah -->
+              <g id="tuaran-pin" transform="translate(192, 210)">
+                <circle class="radar-pulse pulse-outer" cx="0" cy="0" r="24" fill="none" stroke="#D4AF37" stroke-width="1.5" />
+                <circle class="radar-pulse pulse-inner" cx="0" cy="0" r="14" fill="rgba(212, 175, 55, 0.25)" stroke="#D4AF37" stroke-width="1.5" />
+                <circle cx="0" cy="0" r="6" fill="#D4AF37" filter="url(#goldGlow)" />
+                <text x="-70" y="-12" class="map-tuaran-label">TUARAN</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside id="lokasi-info-card" class="glass-card lokasi-info-card">
+            <span class="pill-gold">LOKASI PENEMPATAN</span>
+            <h3>JHEAINS Daerah Tuaran</h3>
+            <p class="lokasi-desc">
+              Pusat pentadbiran hal ehwal Islam peringkat daerah yang mengendalikan perkhidmatan masyarakat, pengurusan nikah cerai rujuk (NCR), masjid, dakwah, dan kewangan jabatan.
+            </p>
+            <dl class="lokasi-specs">
+              <div>
+                <dt>Daerah &amp; Negeri</dt>
+                <dd>Tuaran, Sabah</dd>
+              </div>
+              <div>
+                <dt>Tempoh Latihan</dt>
+                <dd>12 Minggu (21 Sept – 11 Dis 2026)</dd>
+              </div>
+              <div>
+                <dt>Koordinat Anggaran</dt>
+                <dd>6.1786&deg; N, 116.2333&deg; E</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKSYEN 03: LATAR BELAKANG JHEAINS DAERAH TUARAN
+    ========================================================== -->
+    <section id="latar-belakang" class="section section-latar" data-index="03" data-label="Latar Belakang JHEAINS" data-theme="dark">
+      <div class="container latar-split">
+        <!-- Kolum Kiri: Logo JHEAINS Beralih ke Kiri -->
+        <aside class="latar-left">
+          <div id="latar-logo-slot" class="latar-logo-slot">
+            <div class="emblem-halo" aria-hidden="true"></div>
+            <img src="./assets/logos/logo-jheains.png" alt="Logo Rasmi JHEAINS Sabah" class="latar-static-logo" />
+          </div>
+          <div class="latar-left-caption">
+            <span class="eyebrow">INSTITUSI PELAKSANA</span>
+            <h3>JHEAINS Sabah</h3>
+            <p>Ditubuhkan secara rasmi pada 1 Januari 1996 sebagai agensi pelaksana dasar MUIS.</p>
+          </div>
+        </aside>
+
+        <!-- Kolum Kanan: Penerangan & Garis Masa Tadbir Urus -->
+        <div class="latar-right">
+          <span class="eyebrow latar-reveal">03 &mdash; LATAR BELAKANG ORGANISASI</span>
+          <h2 class="section-title latar-reveal">Apa Itu <span class="text-gradient-gold">JHEAINS</span>?</h2>
+
+          <article class="glass-card latar-lead-card latar-reveal">
+            <p>
+              <strong>Jabatan Hal Ehwal Agama Islam Negeri Sabah (JHEAINS)</strong> ditubuhkan pada <strong>1 Januari 1996</strong> di bawah Jabatan Ketua Menteri berdasarkan keputusan Jemaah Menteri (<em>Kertas Kabinet Bil. 25/95, rcc. 101/469 Jld. 3, 11 Ogos 1994</em>).
+            </p>
+            <p>
+              Penubuhannya berperanan sebagai <strong>agensi pelaksana dan penguatkuasa</strong> bagi dasar-dasar Majlis Ugama Islam Negeri Sabah (MUIS), selaras dengan <strong>Enakmen Pentadbiran Undang-Undang Islam No. 13/1992</strong>. Di peringkat daerah, <strong>JHEAINS Daerah Tuaran</strong> menjadi barisan hadapan penyampaian perkhidmatan hal ehwal Islam kepada masyarakat setempat.
+            </p>
+          </article>
+
+          <div class="timeline-block">
+            <h3 class="timeline-heading latar-reveal">Evolusi Penempatan Tadbir Urus</h3>
+            <ol class="timeline-list">
+              <li class="timeline-card glass-card">
+                <span class="timeline-year">1996</span>
+                <div class="timeline-content">
+                  <h4>Jabatan Ketua Menteri</h4>
+                  <p>Penubuhan rasmi JHEAINS pada 1 Januari 1996 sebagai jabatan Kerajaan Negeri pelaksana dasar MUIS.</p>
+                </div>
+              </li>
+              <li class="timeline-card glass-card">
+                <span class="timeline-year">2018</span>
+                <div class="timeline-content">
+                  <h4>KUHEANS</h4>
+                  <p>Diletakkan di bawah Kementerian Undang-Undang dan Hal Ehwal Anak Negeri Sabah.</p>
+                </div>
+              </li>
+              <li class="timeline-card glass-card timeline-active">
+                <span class="timeline-year">2022 &ndash; Kini</span>
+                <div class="timeline-content">
+                  <h4>KSTI, Jabatan Ketua Menteri</h4>
+                  <p>Diletakkan di bawah Kementerian Sains, Teknologi dan Inovasi (KSTI), Jabatan Ketua Menteri.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKSYEN 04: STRUKTUR ORGANISASI (TEMA CERAH)
+    ========================================================== -->
+    <section id="organisasi" class="section section-organisasi" data-index="04" data-label="Struktur Organisasi" data-theme="light">
+      <div class="container">
+        <header class="section-head-center">
+          <span class="eyebrow">04 &mdash; TADBIR URUS DAERAH</span>
+          <h2 class="section-title">Struktur Organisasi <span class="serif-italic">JHEAINS Tuaran</span></h2>
+          <p class="section-subtitle">
+            Susunan hierarki kepimpinan dan unit operasi Pejabat JHEAINS Daerah Tuaran. Klik pada carta di bawah untuk paparan zum skrin penuh.
+          </p>
+        </header>
+
+        <figure class="org-frame-wrap">
+          <div id="carta-trigger" class="org-image-card" role="button" tabindex="0" aria-label="Buka carta organisasi dalam paparan zum skrin penuh">
+            <img id="carta-img" src="./assets/organisasi/carta-jheains.webp" alt="Carta Struktur Organisasi JHEAINS Daerah Tuaran" loading="lazy" />
+            <div class="org-zoom-overlay">
+              <span class="zoom-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                Klik untuk Zum Skrin Penuh
+              </span>
+            </div>
+          </div>
+          <figcaption class="org-caption">
+            Carta Organisasi Rasmi &mdash; Jabatan Hal Ehwal Agama Islam Negeri Sabah (JHEAINS) Daerah Tuaran
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKSYEN 05: VISI, MISI, OBJEKTIF & MATLAMAT (TEMA CERAH)
+    ========================================================== -->
+    <section id="visi-misi" class="section section-visi-misi" data-index="05" data-label="Visi, Misi &amp; Matlamat" data-theme="light">
+      <div class="container">
+        <header class="vm-header">
+          <span class="eyebrow">05 &mdash; HALA TUJU INSTITUSI</span>
+          <h2 class="vm-giant-title">TERAS <span class="serif-italic">AMANAH</span></h2>
+        </header>
+
+        <div class="vm-bento-grid">
+          <article class="vm-card vm-card-visi">
+            <div class="vm-card-top">
+              <span class="vm-num">01</span>
+              <span class="vm-tag">VISI</span>
+            </div>
+            <h3>Visi Jabatan</h3>
+            <p>Menjadi sebuah institusi berwibawa dalam mengembangkan syiar Islam dan melahirkan masyarakat sejahtera.</p>
+          </article>
+
+          <article class="vm-card vm-card-misi">
+            <div class="vm-card-top">
+              <span class="vm-num">02</span>
+              <span class="vm-tag">MISI</span>
+            </div>
+            <h3>Misi Jabatan</h3>
+            <p>Mewujudkan pengurusan hal ehwal Islam yang cekap dan berkesan.</p>
+          </article>
+
+          <article class="vm-card vm-card-objektif">
+            <div class="vm-card-top">
+              <span class="vm-num">03</span>
+              <span class="vm-tag">OBJEKTIF</span>
+            </div>
+            <h3>Objektif Strategik</h3>
+            <p>Mengurus Hal Ehwal Islam melalui pendidikan, dakwah dan undang-undang syariah untuk mencapai kesejahteraan ummah.</p>
+          </article>
+
+          <article class="vm-card vm-card-matlamat">
+            <div class="vm-card-top">
+              <span class="vm-num">04</span>
+              <span class="vm-tag">MATLAMAT</span>
+            </div>
+            <h3>Matlamat Utama</h3>
+            <p>Menjadi sebuah organisasi contoh dalam mengangkat martabat ummah ke arah mencapai kebahagiaan dunia dan akhirat berasaskan nilai-nilai taqwa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKSYEN 06: AKTIVITI & TUGASAN PELAJAR (CORE SHOWCASE)
+    ========================================================== -->
+    <section id="aktiviti" class="section section-aktiviti" data-index="06" data-label="Aktiviti &amp; Tugasan" data-theme="dark">
+      <div class="container aktiviti-container">
+        <header class="aktiviti-head">
+          <div class="aktiviti-title-wrap">
+            <span class="eyebrow">06 &mdash; AKTIVITI &amp; TUGASAN LATIHAN INDUSTRI</span>
+            <div class="dynamic-cat-bar">
+              <span id="cat-counter" class="cat-counter">01 / 06</span>
+              <div class="cat-title-mask">
+                <h2 id="cat-title" class="cat-title">Kaunter Khidmat Pelanggan</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="aktiviti-controls-top">
+            <button id="btn-prev" class="slider-nav-btn" type="button" aria-label="Aktiviti Sebelumnya">
+              <span aria-hidden="true">&larr;</span> PREV
+            </button>
+            <button id="btn-next" class="slider-nav-btn slider-nav-primary" type="button" aria-label="Aktiviti Seterusnya">
+              NEXT <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 6 Pil Kategori (Boleh Klik untuk Lompat Terus Semasa Q&A) -->
+        <div id="cat-pills" class="cat-pills" role="tablist" aria-label="Kategori Aktiviti Latihan Industri">
+          <!-- Dijana / dikawal oleh js/slider.js -->
+          <button class="cat-pill is-active" type="button" data-cat="0">01. Kaunter Khidmat Pelanggan</button>
+          <button class="cat-pill" type="button" data-cat="1">02. Pengurusan Dokumen &amp; Sijil</button>
+          <button class="cat-pill" type="button" data-cat="2">03. Pentadbiran &amp; Dokumentasi</button>
+          <button class="cat-pill" type="button" data-cat="3">04. Urusan &amp; Aktiviti Keagamaan</button>
+          <button class="cat-pill" type="button" data-cat="4">05. Pengurusan Masjid &amp; Komuniti</button>
+          <button class="cat-pill" type="button" data-cat="5">06. Kewangan &amp; Laporan Kewangan</button>
+        </div>
+
+        <!-- Pentas Coverflow Berpusat (Kiri - Tengah Fokus - Kanan) -->
+        <div id="slider-stage" class="slider-stage" aria-live="polite">
+          <!-- Kad Pratonton Kiri -->
+          <div id="slide-prev-card" class="slide-card slide-side slide-left" aria-hidden="true">
+            <img src="" alt="" />
+          </div>
+
+          <!-- Kad Utama Tengah (Fokus + Klik untuk Lightbox) -->
+          <figure id="slide-active-card" class="slide-card slide-center" role="button" tabindex="0" aria-label="Klik untuk membesarkan gambar aktiviti">
+            <img id="slide-active-img" src="./assets/aktiviti/kaunter/kaunter-1.webp" alt="Aktiviti Latihan Industri" />
+            <div class="slide-center-glow" aria-hidden="true"></div>
+            <span class="slide-zoom-badge">Klik untuk zum</span>
+          </figure>
+
+          <!-- Kad Pratonton Kanan -->
+          <div id="slide-next-card" class="slide-card slide-side slide-right" aria-hidden="true">
+            <img src="" alt="" />
+          </div>
+        </div>
+
+        <!-- Panel Penerangan Tugasan Aktif -->
+        <article class="glass-card task-info-panel">
+          <div class="task-info-meta">
+            <span id="task-badge" class="pill-emerald">Kaunter Khidmat Pelanggan</span>
+            <span id="task-index" class="task-index-mono">Tugasan 1 daripada 4</span>
+          </div>
+          <h3 id="task-title" class="task-title">Melayani pertanyaan dan urusan pelanggan</h3>
+          <p id="task-desc" class="task-desc">
+            Membantu menyambut dan melayan orang awam di kaunter hadapan JHEAINS Daerah Tuaran berkaitan permohonan nikah, semakan rekod, serta khidmat nasihat asas prosedur jabatan.
+          </p>
+          <div id="task-dots" class="task-dots" aria-hidden="true"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKSYEN 07: CABARAN & SOLUSI
+    ========================================================== -->
+    <section id="cabaran" class="section section-cabaran" data-index="07" data-label="Cabaran &amp; Solusi" data-theme="dark">
+      <div class="container">
+        <header class="section-head-center">
+          <span class="eyebrow">07 &mdash; REFLEKSI OPERASI</span>
+          <h2 class="section-title">Cabaran <span class="text-gradient-gold">&amp; Solusi</span></h2>
+          <p class="section-subtitle">
+            Pendekatan sistematik dan profesional yang diambil sepanjang menghadapi realiti tugas harian di JHEAINS Daerah Tuaran.
+          </p>
+        </header>
+
+        <div class="cs-matrix">
+          <!-- Pasangan 1 -->
+          <article class="cs-row glass-card">
+            <div class="cs-col cs-challenge">
+              <span class="cs-badge badge-challenge">CABARAN 01</span>
+              <h3>Kurang pengalaman dengan sistem dan prosedur pejabat</h3>
+            </div>
+            <div class="cs-arrow" aria-hidden="true">&rarr;</div>
+            <div class="cs-col cs-solution">
+              <span class="cs-badge badge-solution">SOLUSI</span>
+              <p>Bertanya kepada penyelia serta staf berpengalaman dan membuat catatan terperinci sebagai panduan rujukan harian.</p>
+            </div>
+          </article>
+
+          <!-- Pasangan 2 -->
+          <article class="cs-row glass-card">
+            <div class="cs-col cs-challenge">
+              <span class="cs-badge badge-challenge">CABARAN 02</span>
+              <h3>Berhadapan dengan pelanggan dengan sikap dan pertanyaan yang pelbagai</h3>
+            </div>
+            <div class="cs-arrow" aria-hidden="true">&rarr;</div>
+            <div class="cs-col cs-solution">
+              <span class="cs-badge badge-solution">SOLUSI</span>
+              <p>Berkomunikasi dengan sopan, mendengar keperluan pelanggan dengan teliti, dan merujuk staf bertugas apabila melibatkan kes khusus.</p>
+            </div>
+          </article>
+
+          <!-- Pasangan 3 -->
+          <article class="cs-row glass-card">
+            <div class="cs-col cs-challenge">
+              <span class="cs-badge badge-challenge">CABARAN 03</span>
+              <h3>Mengendalikan beberapa tugas dalam satu masa</h3>
+            </div>
+            <div class="cs-arrow" aria-hidden="true">&rarr;</div>
+            <div class="cs-col cs-solution">
+              <span class="cs-badge badge-solution">SOLUSI</span>
+              <p>Menyusun keutamaan tugasan mengikut tahap kesegeraan dan mengurus pembahagian masa dengan lebih teratur.</p>
+            </div>
+          </article>
+
+          <!-- Pasangan 4 -->
+          <article class="cs-row glass-card">
+            <div class="cs-col cs-challenge">
+              <span class="cs-badge badge-challenge">CABARAN 04</span>
+              <h3>Memastikan dokumen, sijil dan resit diurus dengan tepat</h3>
+            </div>
+            <div class="cs-arrow" aria-hidden="true">&rarr;</div>
+            <div class="cs-col cs-solution">
+              <span class="cs-badge badge-solution">SOLUSI</span>
+              <p>Membuat semakan semula secara teliti pada setiap butiran sebelum mencetak, menyerahkan kepada pelanggan, atau menyimpan dokumen.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEKSYEN 08: KESIMPULAN & PENGHARGAAN
+    ========================================================== -->
+    <section id="penutup" class="section section-penutup" data-index="08" data-label="Kesimpulan &amp; Penghargaan" data-theme="dark">
+      <div class="container">
+        <header class="penutup-hero">
+          <span class="eyebrow">08 &mdash; PENUTUP LAPORAN</span>
+          <h2 class="penutup-giant-title">
+            KESIMPULAN <span class="text-gradient-gold">&amp;</span><br />
+            <span class="serif-italic">Penghargaan</span>
+          </h2>
+        </header>
+
+        <div class="penutup-grid">
+          <!-- Kolum Kesimpulan -->
+          <article class="glass-card penutup-card">
+            <span class="pill-emerald">KESIMPULAN</span>
+            <h3>Rumusan 12 Minggu Latihan Industri</h3>
+            <div class="editorial-prose">
+              <p>
+                Secara keseluruhannya, tempoh Latihan Industri selama <strong>12 minggu</strong> bermula dari <strong>21 September 2026 hingga 11 Disember 2026</strong> di Jabatan Hal Ehwal Agama Islam Negeri Sabah (JHEAINS) Daerah Tuaran telah memberikan satu pengalaman pembelajaran yang amat bernilai dan komprehensif. Latihan ini berjaya merapatkan jurang antara teori yang dipelajari di Universiti Malaysia Sabah (UMS) dengan realiti pengoperasian sebenar dalam sektor pentadbiran awam dan pengurusan hal ehwal Islam.
+              </p>
+              <p>
+                Sepanjang tempoh latihan, pelbagai kemahiran teknikal dan insaniah telah berjaya diasah. Dari sudut teknikal dan pentadbiran, pendedahan langsung terhadap pengurusan sistem pangkalan data seperti <strong>e-Kahwin</strong>, sistem penjanaan resit <strong>MUIS</strong>, pengurusan fail <strong>Nikah, Cerai, dan Rujuk (NCR)</strong>, penyelarasan surat-menyurat antara agensi (seperti Jabatan Imigresen dan Mahkamah Syariah), serta pengauditan laporan kewangan bulanan telah memantapkan lagi ketelitian dan kefahaman terhadap tadbir urus organisasi.
+              </p>
+              <p>
+                Di samping itu, tugasan di kaunter khidmat pelanggan dan penglibatan aktif dalam program lapangan&mdash;seperti menjadi urus setia Kursus Pra Perkahwinan Islam, Sambutan Maulidur Rasul peringkat daerah, serta memikul amanah sebagai Imam, Khatib, dan saksi akad nikah&mdash;telah membentuk kematangan diri, kemahiran komunikasi berhemah, serta keupayaan menyelesaikan masalah secara profesional. Segala cabaran yang dihadapi berjaya ditangani dengan baik hasil bimbingan berterusan warga kerja JHEAINS Tuaran, sekali gus menyediakan asas kukuh untuk melangkah ke alam kerjaya sebenar kelak.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kolum Penghargaan -->
+          <article class="glass-card penutup-card penutup-card-gold">
+            <span class="pill-gold">PENGHARGAAN</span>
+            <h3>Sekalung Budi &amp; Terima Kasih</h3>
+            <div class="editorial-prose">
+              <p>
+                Alhamdulillah, syukur ke hadrat Allah SWT kerana dengan limpah kurnia, rahmat, dan keizinan-Nya, saya telah berjaya menyempurnakan tempoh Latihan Industri serta menyiapkan laporan akhir ini dengan jayanya.
+              </p>
+              <p>
+                Setinggi-tinggi penghargaan dan ucapan terima kasih yang tidak terhingga diucapkan kepada pihak pengurusan <strong>Jabatan Hal Ehwal Agama Islam Negeri Sabah (JHEAINS) Daerah Tuaran</strong>, khususnya kepada <strong>Pegawai Tadbir Agama (PTA) Daerah Tuaran</strong> serta penyelia industri saya, <strong>Encik Mohd Hailmi Bin Misbah @ Masbah</strong>, atas kesudian menerima saya menjalani latihan di organisasi ini serta segala tunjuk ajar, perkongsian ilmu tadbir urus, teguran membina, dan kepercayaan yang diberikan.
+              </p>
+              <p>
+                Tidak dilupakan juga kepada seluruh barisan pegawai, penolong pendaftar, staf pentadbiran, serta kakitangan JHEAINS Daerah Tuaran yang sentiasa mesra, tidak lokek berkongsi pengalaman, dan banyak membantu melancarkan tugasan harian saya di kaunter mahupun di lapangan. Kerjasama dan suasana kerja yang harmoni amat saya hargai.
+              </p>
+              <p>
+                Setinggi-tinggi terima kasih turut ditujukan kepada pihak <strong>Universiti Malaysia Sabah (UMS)</strong>, khususnya kepada penyelia akademik saya, <strong>Encik Hafiz Bin Hamzah</strong>, dan pihak penyelaras latihan industri atas bimbingan, pemantauan, dan nasihat dari awal penempatan sehingga ke peringkat penghasilan laporan ini.
+              </p>
+              <p>
+                Akhir kata, jutaan terima kasih buat kedua-dua ibu bapa, ahli keluarga, serta rakan-rakan seperjuangan yang sentiasa mendoakan kejayaan saya, memberikan sokongan moral, dan menjadi sumber kekuatan untuk saya menamatkan fasa Latihan Industri ini dengan cemerlang. Semoga segala jasa baik semua pihak dibalas dengan ganjaran yang berlipat ganda oleh Allah SWT.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-credit">
+            <p class="footer-name">Muhammad Mahzuz Bin Manja @ Ridzwan &bull; BQ23110032</p>
+            <p class="footer-sub">Universiti Malaysia Sabah (UMS) &times; JHEAINS Daerah Tuaran &bull; 2026</p>
+          </div>
+          <button id="btn-back-top" class="back-top-btn" type="button">
+            Kembali ke Atas <span aria-hidden="true">&uarr;</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Presentation HUD (Bottom-Right) -->
+  <aside id="presenter-hud" class="presenter-hud" aria-label="Status Pembentangan">
+    <div class="hud-row">
+      <span id="hud-current" class="hud-num">01</span>
+      <span class="hud-sep">/ 08</span>
+      <span id="hud-label" class="hud-label">Muka Utama</span>
+    </div>
+    <div class="hud-keys" aria-hidden="true">
+      <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Seksyen</span>
+      <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Slaid</span>
+    </div>
+  </aside>
+
+  <!-- Global Zoom Lightbox Modal (Carta Organisasi & Aktiviti) -->
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Paparan Gambar Skrin Penuh">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-content">
+      <div class="lightbox-toolbar">
+        <span id="lightbox-caption" class="lightbox-caption">Paparan Terperinci</span>
+        <div class="lightbox-controls">
+          <button id="lightbox-zoom-out" class="lb-btn" type="button" aria-label="Kecilkan Zum">&minus;</button>
+          <button id="lightbox-reset" class="lb-btn" type="button" aria-label="Saiz Asal">100%</button>
+          <button id="lightbox-zoom-in" class="lb-btn" type="button" aria-label="Besarkan Zum">&plus;</button>
+          <button id="lightbox-close" class="lb-btn lb-close" type="button" aria-label="Tutup Paparan">&times;</button>
+        </div>
+      </div>
+      <div id="lightbox-stage" class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN Libraries: GSAP 3, ScrollTrigger, Flip & Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+
+  <!-- Modular Project Scripts (Relative Paths for GitHub Pages) -->
+  <script src="./js/data.js" defer></script>
+  <script src="./js/animations.js" defer></script>
+  <script src="./js/slider.js" defer></script>
+  <script src="./js/presenter.js" defer></script>
+</body>
+</html>
