@@ -1,9 +1,5 @@
 /* ==========================================================================
    DATA KANDUNGAN SEKSYEN 06: AKTIVITI & TUGASAN LATIHAN INDUSTRI (6 BIDANG)
-   Arahan Kemas Kini:
-   - Gantikan laluan `image` dengan nama fail gambar `.webp` sebenar anda.
-   - Anda boleh menambah atau mengurangkan item di dalam `items: [...]`
-     dan slider akan mengemas kini bilangan tugasan secara automatik.
    ========================================================================== */
 
 window.LI_ACTIVITIES = [
@@ -134,6 +130,11 @@ window.LI_ACTIVITIES = [
         title: 'Membantu Komuniti Memandikan Jenazah',
         desc: 'Terlibat secara langsung bersama ahli kariah dan komuniti setempat dalam melaksanakan fardu kifayah pengurusan serta pemandian jenazah.',
         image: './assets/aktiviti/masjid/masjid-2.webp'
+      },
+      {
+        title: 'Membaca Khutbah dan Mengimamkan Solat Jumaat',
+        desc: 'Memikul amanah menyampaikan khutbah Jumaat serta mengimamkan solat Jumaat di masjid-masjid sekitar Daerah Tuaran sebagai sebahagian daripada penglibatan aktif bersama masyarakat kariah setempat.',
+        image: './assets/aktiviti/masjid/masjid-3.webp'
       }
     ]
   },
