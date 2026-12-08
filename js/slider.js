@@ -93,10 +93,10 @@
           </defs>
           <rect width="1200" height="750" fill="url(#bg)"/>
           <rect x="36" y="36" width="1128" height="678" rx="24" fill="none" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>
-          <text x="600" y="255" text-anchor="middle" fill="#D4AF37" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="4">${slide.catNumber} / 0${totalCategories} &bull; ${safeCat.toUpperCase()}</text>
+         <text x="600" y="255" text-anchor="middle" fill="#D4AF37" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="4">${slide.catNumber} / 0${totalCategories} • ${safeCat.toUpperCase()}</text>
           <text x="600" y="345" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="36" font-weight="700">${safeTitle.slice(0, 48)}</text>
           <text x="600" y="425" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="22">Letakkan gambar di: ${safePath}</text>
-          <text x="600" y="485" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="18">Paparan sandaran automatik &mdash; diganti automatik apabila fail gambar wujud</text>
+          <text x="600" y="485" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-size="18">Paparan sandaran automatik — diganti automatik apabila fail gambar wujud</text>
         </svg>
       `.trim();
 
