@@ -1,45 +1,54 @@
-
 /* ==========================================================================
-   ENJIN ANIMASI SCROLLYTELLING, LENIS & LIGHTBOX ZUM
+   ENJIN ANIMASI SCROLLYTELLING, LENIS & LIGHTBOX ZUM (VERSI DIKEMAS KINI)
    Projek: Laporan Akhir Latihan Industri — JHEAINS Daerah Tuaran
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  // Ruang nama global supaya boleh dicapai oleh slider.js & presenter.js
   window.LIApp = window.LIApp || {};
 
   document.addEventListener('DOMContentLoaded', () => {
+    // Kekalkan mod gelap konsisten supaya kontras teks Seksyen 4 & 5 jelas
+    document.body.classList.remove('theme-light');
+    document.body.classList.add('theme-dark');
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ----------------------------------------------------------------------
-    // 1. INISIALISASI GLOBAL LIGHTBOX (CARTA ORGANISASI & GAMBAR AKTIVITI)
+    // 1. INISIALISASI GLOBAL LIGHTBOX (SENTIASA AKTIF TANPA BERGANTUNG GSAP)
     // ----------------------------------------------------------------------
     const lightbox = initLightbox();
     window.LIApp.openLightbox = lightbox.open;
     window.LIApp.closeLightbox = lightbox.close;
 
-    // Sambungkan klik Carta Organisasi (#organisasi) ke Lightbox
+    // Event delegation kalis ralat untuk Carta Organisasi (#carta-trigger)
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('#carta-trigger');
+      if (!trigger) return;
+
+      const cartaImg = document.getElementById('carta-img');
+      if (!cartaImg) return;
+
+      const src = cartaImg.currentSrc || cartaImg.getAttribute('src');
+      lightbox.open(src, 'Carta Struktur Organisasi — JHEAINS Daerah Tuaran');
+    });
+
     const cartaTrigger = document.getElementById('carta-trigger');
-    const cartaImg = document.getElementById('carta-img');
-    if (cartaTrigger && cartaImg) {
-      const openCarta = () => {
-        lightbox.open(
-          cartaImg.getAttribute('src'),
-          'Carta Struktur Organisasi — JHEAINS Daerah Tuaran'
-        );
-      };
-      cartaTrigger.addEventListener('click', openCarta);
+    if (cartaTrigger) {
       cartaTrigger.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openCarta();
+          const cartaImg = document.getElementById('carta-img');
+          if (cartaImg) {
+            const src = cartaImg.currentSrc || cartaImg.getAttribute('src');
+            lightbox.open(src, 'Carta Struktur Organisasi — JHEAINS Daerah Tuaran');
+          }
         }
       });
     }
 
-    // Hentikan animasi skrol jika pustaka GSAP gagal dimuatkan
+    // Hentikan animasi skrol jika pustaka GSAP tidak dimuatkan
     if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
       console.warn('GSAP atau ScrollTrigger tidak ditemui. Laman dipaparkan dalam mod statik.');
       return;
@@ -56,7 +65,7 @@
     let lenis = null;
     if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
       lenis = new Lenis({
-        duration: 1.15,
+        duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         gestureOrientation: 'vertical',
@@ -75,43 +84,17 @@
 
     window.LIApp.lenis = lenis;
 
-    // Jika pengguna aktifkan Reduced Motion, kekalkan paparan bersih tanpa animasi berat
-    if (prefersReducedMotion) {
-      initThemeSwitcher();
-      return;
-    }
+    if (prefersReducedMotion) return;
 
     // ----------------------------------------------------------------------
-    // 3. SEKSYEN 01: MUKA UTAMA (#hero)
+    // 3. KOREOGRAFI ANIMASI SEMUA SEKSYEN
     // ----------------------------------------------------------------------
     initHeroAnimation();
-
-    // ----------------------------------------------------------------------
-    // 4. SEKSYEN 02: MORPH LOGO ATAS-KIRI -> TENGAH -> PETA SVG SABAH
-    // ----------------------------------------------------------------------
     initLokasiChoreography();
-
-    // ----------------------------------------------------------------------
-    // 5. SEKSYEN 03: LOGO BERALIH KE KIRI & GARIS MASA JHEAINS
-    // ----------------------------------------------------------------------
     initLatarBelakangAnimation();
-
-    // ----------------------------------------------------------------------
-    // 6. PERALIHAN TEMA GELAP <-> CERAH (SEKSYEN 04 & 05)
-    // ----------------------------------------------------------------------
-    initThemeSwitcher();
-
-    // ----------------------------------------------------------------------
-    // 7. SEKSYEN 04 & 05: CARTA ORGANISASI & VISI MISI
-    // ----------------------------------------------------------------------
     initOrganisasiAndVisiMisi();
-
-    // ----------------------------------------------------------------------
-    // 8. SEKSYEN 07 & 08: CABARAN SOLUSI & PENUTUP
-    // ----------------------------------------------------------------------
     initCabaranAndPenutup();
 
-    // Segarkan posisi ScrollTrigger selepas semua imej & fon selesai dimuatkan
     window.addEventListener('load', () => {
       ScrollTrigger.refresh();
     });
@@ -133,7 +116,6 @@
       });
     }
 
-    // Denyutan cahaya halus pada pinggir skrin
     const ambientFrame = document.querySelector('.ambient-frame');
     if (ambientFrame) {
       gsap.to(ambientFrame, {
@@ -165,7 +147,6 @@
 
     if (!lokasiSection || !morphLogo || !anchorLogo || !centerSlot || !mapWrap) return;
 
-    // Sediakan panjang garisan vektor SVG untuk kesan lukisan garisan
     const outlineLen = sabahOutline ? sabahOutline.getTotalLength() : 0;
     const connectorLen = tuaranConnector ? tuaranConnector.getTotalLength() : 0;
 
@@ -183,14 +164,9 @@
       });
     }
 
-    // Utiliti pengiraan posisi dinamik (selamat untuk skrin projektor 1280x720 & 1366x768)
     const getAnchorBox = () => {
       const r = anchorLogo.getBoundingClientRect();
-      return {
-        x: r.left,
-        y: r.top,
-        size: r.width || 36
-      };
+      return { x: r.left, y: r.top, size: r.width || 36 };
     };
 
     const getCenterTarget = () => {
@@ -198,20 +174,16 @@
       const vh = window.innerHeight;
       const targetSize = Math.min(200, Math.max(135, vh * 0.24));
       const baseSize = 36;
-      const scale = targetSize / baseSize;
-      // Pusat tepat bagi elemen 36x36 apabila di-scale dari center
       return {
         x: vw / 2 - baseSize / 2,
         y: vh * 0.54 - baseSize / 2,
-        scale
+        scale: targetSize / baseSize
       };
     };
 
     const mm = gsap.matchMedia();
 
-    // Mod Desktop & Projektor (>= 900px): Pinned Scrollytelling penuh
     mm.add('(min-width: 900px)', () => {
-      // Tetapan awal elemen Peta Sabah (tersembunyi sementara logo di tengah)
       gsap.set(mapWrap, { autoAlpha: 0, y: 32, scale: 0.94 });
       if (tuaranPin) gsap.set(tuaranPin, { scale: 0, transformOrigin: 'center center' });
       if (infoCard) gsap.set(infoCard, { autoAlpha: 0, x: 40 });
@@ -233,9 +205,9 @@
         scrollTrigger: {
           trigger: lokasiSection,
           start: 'top top',
-          end: '+=240%',
+          end: '+=220%',
           pin: true,
-          scrub: 0.85,
+          scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onLeave: () => {
@@ -249,7 +221,6 @@
         }
       });
 
-      // Fasa 1: Logo JHEAINS terpisah halus dari atas-kiri dan membesar ke tengah
       tl.to(anchorLogo, { opacity: 0.25, duration: 0.08 }, 0)
         .fromTo(
           morphLogo,
@@ -269,127 +240,29 @@
           },
           0.02
         )
-        // Gelang emas berpusat mengembang di belakang logo
-        .to(
-          rings,
-          {
-            scale: 1,
-            autoAlpha: 1,
-            stagger: 0.05,
-            duration: 0.24,
-            ease: 'power2.out'
-          },
-          0.18
-        )
-        .to(
-          logoCaption,
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.18,
-            ease: 'power2.out'
-          },
-          0.26
-        )
-
-        // Fasa 2: Logo & gelang berundur kemas, logo atas-kiri kembali penuh
-        .to(
-          [rings, logoCaption],
-          {
-            scale: 1.18,
-            autoAlpha: 0,
-            duration: 0.18,
-            ease: 'power2.in'
-          },
-          0.52
-        )
+        .to(rings, { scale: 1, autoAlpha: 1, stagger: 0.05, duration: 0.24, ease: 'power2.out' }, 0.18)
+        .to(logoCaption, { autoAlpha: 1, y: 0, duration: 0.18, ease: 'power2.out' }, 0.26)
+        .to([rings, logoCaption], { scale: 1.18, autoAlpha: 0, duration: 0.18, ease: 'power2.in' }, 0.52)
         .to(
           morphLogo,
-          {
-            scale: 0.85,
-            y: () => getCenterTarget().y - 60,
-            autoAlpha: 0,
-            duration: 0.22,
-            ease: 'power2.inOut'
-          },
+          { scale: 0.85, y: () => getCenterTarget().y - 60, autoAlpha: 0, duration: 0.22, ease: 'power2.inOut' },
           0.54
         )
         .to(anchorLogo, { opacity: 1, duration: 0.16 }, 0.62)
-
-        // Fasa 3: Peta SVG Sabah muncul & melukis sempadan negeri + Pin Tuaran
-        .to(
-          mapWrap,
-          {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.24,
-            ease: 'power3.out'
-          },
-          0.62
-        );
+        .to(mapWrap, { autoAlpha: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out' }, 0.62);
 
       if (sabahOutline && outlineLen) {
-        tl.to(
-          sabahOutline,
-          {
-            strokeDashoffset: 0,
-            duration: 0.3,
-            ease: 'power2.inOut'
-          },
-          0.66
-        ).to(
-          sabahOutline,
-          {
-            fillOpacity: 1,
-            duration: 0.2
-          },
-          0.82
-        );
+        tl.to(sabahOutline, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.inOut' }, 0.66)
+          .to(sabahOutline, { fillOpacity: 1, duration: 0.2 }, 0.82);
       }
 
-      if (mapCities) {
-        tl.to(mapCities, { autoAlpha: 1, duration: 0.16 }, 0.82);
-      }
-
-      if (tuaranPin) {
-        tl.to(
-          tuaranPin,
-          {
-            scale: 1,
-            duration: 0.2,
-            ease: 'back.out(2)'
-          },
-          0.84
-        );
-      }
-
+      if (mapCities) tl.to(mapCities, { autoAlpha: 1, duration: 0.16 }, 0.82);
+      if (tuaranPin) tl.to(tuaranPin, { scale: 1, duration: 0.2, ease: 'back.out(2)' }, 0.84);
       if (tuaranConnector && connectorLen) {
-        tl.to(
-          tuaranConnector,
-          {
-            strokeDashoffset: 0,
-            duration: 0.18,
-            ease: 'power2.out'
-          },
-          0.88
-        );
+        tl.to(tuaranConnector, { strokeDashoffset: 0, duration: 0.18, ease: 'power2.out' }, 0.88);
       }
+      if (infoCard) tl.to(infoCard, { autoAlpha: 1, x: 0, duration: 0.22, ease: 'power3.out' }, 0.86);
 
-      if (infoCard) {
-        tl.to(
-          infoCard,
-          {
-            autoAlpha: 1,
-            x: 0,
-            duration: 0.22,
-            ease: 'power3.out'
-          },
-          0.86
-        );
-      }
-
-      // Sedikit ruang pegun di akhir supaya pembentang sempat menerangkan Peta Sabah
       tl.to({}, { duration: 0.14 });
 
       return () => {
@@ -398,62 +271,51 @@
       };
     });
 
-    // Mod Skrin Kecil (< 900px): Kemunculan terus tanpa pinning berat
     mm.add('(max-width: 899px)', () => {
       gsap.set(morphLogo, { autoAlpha: 0 });
       gsap.set(centerSlot, { display: 'none' });
-      if (sabahOutline && outlineLen) {
-        gsap.set(sabahOutline, { strokeDashoffset: 0, fillOpacity: 1 });
-      }
-      if (tuaranConnector && connectorLen) {
-        gsap.set(tuaranConnector, { strokeDashoffset: 0 });
-      }
+      if (sabahOutline && outlineLen) gsap.set(sabahOutline, { strokeDashoffset: 0, fillOpacity: 1 });
+      if (tuaranConnector && connectorLen) gsap.set(tuaranConnector, { strokeDashoffset: 0 });
 
       gsap.from(mapWrap, {
         y: 30,
         autoAlpha: 0,
         duration: 0.8,
         ease: 'power3.out',
-        scrollTrigger: {
-          trigger: lokasiSection,
-          start: 'top 75%'
-        }
+        scrollTrigger: { trigger: lokasiSection, start: 'top 75%' }
       });
     });
   }
 
   /* ========================================================================
-     FUNGSI 3: SEKSYEN 03 (#latar-belakang) — LOGO BERALIH KE KIRI + TEKS
+     FUNGSI 3: SEKSYEN 03 (#latar-belakang) — LOGO + BULATAN PUTIH KE KIRI
      ======================================================================== */
   function initLatarBelakangAnimation() {
     const section = document.getElementById('latar-belakang');
-    const leftPanel = section ? section.querySelector('.latar-left') : null;
-    const staticLogo = section ? section.querySelector('.latar-static-logo') : null;
+    const logoSlot = document.getElementById('latar-logo-slot');
     const halo = section ? section.querySelector('.emblem-halo') : null;
     const reveals = gsap.utils.toArray('#latar-belakang .latar-reveal');
     const timelineCards = gsap.utils.toArray('#latar-belakang .timeline-card');
 
     if (!section) return;
 
-    // Logo JHEAINS meluncur dari tengah skrin ke kolum kiri
-    if (leftPanel && staticLogo) {
-      gsap.from(staticLogo, {
-        x: () => (window.innerWidth >= 1024 ? window.innerWidth * 0.24 : 0),
-        scale: 1.28,
-        autoAlpha: 0.15,
-        duration: 1.15,
+    if (logoSlot) {
+      gsap.from(logoSlot, {
+        x: () => (window.innerWidth >= 1024 ? window.innerWidth * 0.22 : 0),
+        scale: 1.2,
+        autoAlpha: 0.2,
+        duration: 1.1,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: section,
           start: 'top 78%',
-          end: 'top 25%',
+          end: 'top 28%',
           scrub: 0.7,
           invalidateOnRefresh: true
         }
       });
     }
 
-    // Putaran perlahan berterusan pada halo emas di belakang logo
     if (halo) {
       gsap.to(halo, {
         rotation: 360,
@@ -463,7 +325,6 @@
       });
     }
 
-    // Kemunculan blok teks pengenalan di sebelah kanan
     if (reveals.length) {
       gsap.from(reveals, {
         y: 30,
@@ -479,7 +340,6 @@
       });
     }
 
-    // Kemunculan 3 kad garis masa (1996 -> 2018 -> 2022–Kini)
     if (timelineCards.length) {
       gsap.from(timelineCards, {
         x: 34,
@@ -497,37 +357,7 @@
   }
 
   /* ========================================================================
-     FUNGSI 4: PERALIHAN TEMA GELAP <-> CERAH (SEKSYEN 04 & 05)
-     ======================================================================== */
-  function initThemeSwitcher() {
-    const orgSection = document.getElementById('organisasi');
-    const vmSection = document.getElementById('visi-misi');
-    if (!orgSection || !vmSection) return;
-
-    const enableLight = () => {
-      document.body.classList.remove('theme-dark');
-      document.body.classList.add('theme-light');
-    };
-
-    const enableDark = () => {
-      document.body.classList.remove('theme-light');
-      document.body.classList.add('theme-dark');
-    };
-
-    ScrollTrigger.create({
-      trigger: orgSection,
-      endTrigger: vmSection,
-      start: 'top 55%',
-      end: 'bottom 45%',
-      onEnter: enableLight,
-      onEnterBack: enableLight,
-      onLeave: enableDark,
-      onLeaveBack: enableDark
-    });
-  }
-
-  /* ========================================================================
-     FUNGSI 5: SEKSYEN 04 (CARTA ORGANISASI) & SEKSYEN 05 (VISI MISI)
+     FUNGSI 4: SEKSYEN 04 (CARTA ORGANISASI) & SEKSYEN 05 (VISI MISI)
      ======================================================================== */
   function initOrganisasiAndVisiMisi() {
     const orgWrap = document.querySelector('.org-frame-wrap');
@@ -546,12 +376,11 @@
       });
     }
 
-    // Tipografi gergasi kinetik Seksyen 05
     const vmTitle = document.querySelector('.vm-giant-title');
     if (vmTitle) {
       gsap.fromTo(
         vmTitle,
-        { scale: 1.2, y: 26, autoAlpha: 0.35 },
+        { scale: 1.15, y: 24, autoAlpha: 0.4 },
         {
           scale: 1,
           y: 0,
@@ -567,7 +396,6 @@
       );
     }
 
-    // 4 Kad Bento Visi, Misi, Objektif & Matlamat
     const vmCards = gsap.utils.toArray('#visi-misi .vm-card');
     if (vmCards.length) {
       gsap.from(vmCards, {
@@ -586,7 +414,7 @@
   }
 
   /* ========================================================================
-     FUNGSI 6: SEKSYEN 07 (CABARAN & SOLUSI) & SEKSYEN 08 (PENUTUP)
+     FUNGSI 5: SEKSYEN 07 (CABARAN & SOLUSI) & SEKSYEN 08 (PENUTUP)
      ======================================================================== */
   function initCabaranAndPenutup() {
     const csRows = gsap.utils.toArray('#cabaran .cs-row');
@@ -706,10 +534,19 @@
       });
     }
 
+    // Klik pada gambar dalam modal untuk zum pantas 100% <-> 175%
+    if (img) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => {
+        zoomLevel = zoomLevel === 1 ? 1.75 : 1;
+        img.style.cursor = zoomLevel > 1 ? 'zoom-out' : 'zoom-in';
+        applyZoom();
+      });
+    }
+
     if (btnClose) btnClose.addEventListener('click', close);
     closeTriggers.forEach((el) => el.addEventListener('click', close));
 
-    // Sokongan roda tetikus untuk zum ketika modal dibuka
     if (stage) {
       stage.addEventListener(
         'wheel',
@@ -724,7 +561,6 @@
       );
     }
 
-    // Tutup dengan kekunci ESC
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
         close();
