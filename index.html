@@ -41,6 +41,21 @@
 
     <div class="header-actions">
       <span class="header-tag">LI 2026 &bull; JHEAINS TUARAN</span>
+      <button id="btn-fullscreen" class="nav-toggle-btn fullscreen-btn" type="button" aria-label="Mod Skrin Penuh" title="Skrin Penuh (Kekunci F)">
+        <svg id="fs-icon-enter" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <svg id="fs-icon-exit" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:none;" aria-hidden="true">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <span id="fs-label">SKRIN PENUH</span>
+      </button>
       <button id="quick-nav-toggle" class="nav-toggle-btn" type="button" aria-label="Buka Menu Navigasi Pantas" aria-expanded="false" aria-controls="quick-nav-drawer">
         <span class="nav-toggle-label">INDEKS</span>
         <span class="nav-toggle-icon" aria-hidden="true">
@@ -625,16 +640,24 @@
 
   </main>
 
-  <!-- Fixed Presentation HUD (Bottom-Right) -->
+  <!-- Fixed Presentation HUD (Auto-hide apabila statik) -->
   <aside id="presenter-hud" class="presenter-hud" aria-label="Status Pembentangan">
     <div class="hud-row">
       <span id="hud-current" class="hud-num">01</span>
       <span class="hud-sep">/ 08</span>
       <span id="hud-label" class="hud-label">Muka Utama</span>
     </div>
-    <div class="hud-keys" aria-hidden="true">
-      <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Seksyen</span>
-      <span><kbd>&larr;</kbd><kbd>&rarr;</kbd> Slaid</span>
+    <div class="hud-keys">
+      <span class="hud-key-group">
+        <button id="hud-up" class="hud-kbd-btn" type="button" title="Seksyen Sebelumnya">&uarr;</button>
+        <button id="hud-down" class="hud-kbd-btn" type="button" title="Seksyen Seterusnya">&darr;</button>
+        Seksyen
+      </span>
+      <span class="hud-key-group">
+        <button id="hud-left" class="hud-kbd-btn" type="button" title="Slaid Sebelumnya">&larr;</button>
+        <button id="hud-right" class="hud-kbd-btn" type="button" title="Slaid Seterusnya">&rarr;</button>
+        Slaid
+      </span>
     </div>
   </aside>
 
